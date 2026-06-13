@@ -2,15 +2,11 @@
 #include <string.h>
 #include "headers/readline.h"
 
-int main(int argc, char *argv[]) {
+int main() {
         // REPL
         while (1) {
-                printf("> ");
-                
                 // Read a line
                 const char *line = readline(">");
-                
-                printf("You entered: %s\n", line);
 
                 if (strncmp(line, "exit", 4) == 0) break;
                 // Tokenize the input

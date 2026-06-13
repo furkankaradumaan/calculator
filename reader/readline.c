@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include "../headers/string.h"
+#include "../headers/mystring.h"
 
 const char *readline(const char *prompt) {
         string_t *string = string_create(1);

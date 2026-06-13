@@ -71,7 +71,11 @@ bool string_add_character(string_t *string, char character) {
                 return false;
         }
         
-        string->data[string->length++] = character;
-        if (character != '\0') return string_add_character(string, '\0');
+        if (character != '\0') {
+                string->data[string->length++] = character;
+                return string_add_character(string, '\0');
+        } else {
+                string->data[string->length] = character;
+        }
         return true;
 }
