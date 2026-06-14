@@ -42,12 +42,12 @@ token_t *read_next_token(const char *text) {
     }
     while (isspace(input[position])) position++;
     
-    if (input[position] == '(') { position++; return token_create(NULL, PARENTH_OPEN); }
-    if (input[position] == ')') { position++; return token_create(NULL, PARENTH_CLOSED); }
-    if (input[position] == '+') { position++; return token_create(NULL, PLUS); }
-    if (input[position] == '-') { position++; return token_create(NULL, MINUS); }
-    if (input[position] == '*') { position++; return token_create(NULL, MULT); }
-    if (input[position] == '/') { position++; return token_create(NULL, DIVISION); }
+    if (input[position] == '(') { position++; return token_create("(", PARENTH_OPEN); }
+    if (input[position] == ')') { position++; return token_create(")", PARENTH_CLOSED); }
+    if (input[position] == '+') { position++; return token_create("+", PLUS); }
+    if (input[position] == '-') { position++; return token_create("-", MINUS); }
+    if (input[position] == '*') { position++; return token_create("*", MULT); }
+    if (input[position] == '/') { position++; return token_create("/", DIVISION); }
     
     if (isdigit(input[position])) {
         string_t *str = string_create(1);

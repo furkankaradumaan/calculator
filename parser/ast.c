@@ -33,6 +33,8 @@ TokenType ast_node_get_type(ast_node_t *node) {
 }
 
 void ast_node_destroy(ast_node_t *head) {
+        if (!head) return;
+        
         ast_node_t *left = ast_node_get_left(head);
         ast_node_t *right = ast_node_get_right(head);
 
@@ -43,7 +45,7 @@ void ast_node_destroy(ast_node_t *head) {
                 ast_node_destroy(right);
         }
 
-        free(head->token);
+        if (head->token) free(head->token);
         free(head);
 }
 

@@ -5,21 +5,7 @@
 #include "headers/readline.h"
 #include "headers/tokenizer.h"
 #include "headers/parser.h"
-
-void display(ast_node_t *node, size_t i) {
-        if (!node) return;
-        
-        for (size_t j = 0; j < i; j++) printf("\t");
-
-        if (ast_node_get_type(node) == NUMBER) {
-                printf("Number(%s)\n", ast_node_get_data(node));
-        } else {
-                printf("No(%d)\n", ast_node_get_type(node));
-        }
-
-        display(ast_node_get_left(node), i+1);
-        display(ast_node_get_right(node), i+1);
-}
+#include "headers/evaluator.h"
 
 int main() {
         // REPL
@@ -33,14 +19,14 @@ int main() {
                 token_t **tokens = tokenize(strdup(line), &n_tokens);
 
                 // Create abstract syntax tree
-                ast_node_t *ast = parse_expression(tokens, n_tokens, false);
-                display(ast, 0);                
-
+                ast_node_t *ast = parse_expression(tokens, n_tokens, false);            
                 // Evaluate expression
+                if (ast) printf("%.2f\n", evaluate(ast));
 
                 // Print the result
                 free(tokens);
                 free(line);
+                ast_node_destroy(ast);
         }
 
         return 0;
