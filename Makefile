@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -g -Iheaders
 
-MODULES = parser evaluator lexer utils reader
+MODULES = parser evaluator lexer utils reader tokenizer
 TARGET = program
 OBJ_DIR = obj
 

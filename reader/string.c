@@ -60,7 +60,7 @@ static bool string_is_full(string_t *string) {
         return string->capacity == string->length;
 }
 
-const char *string_get_data(string_t *string) {
+char *string_get_data(string_t *string) {
         if (string) return string->data;
         return NULL;
 }

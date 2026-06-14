@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "../headers/mystring.h"
 
-const char *readline(const char *prompt) {
+char *readline(const char *prompt) {
         string_t *string = string_create(1);
         char ch;
         
@@ -17,7 +17,7 @@ const char *readline(const char *prompt) {
                 }
         } while (ch != '\n');
 
-        const char *data = string_get_data(string);
+        char *data = string_get_data(string);
         string_destroy_out(string);
 
         return data;

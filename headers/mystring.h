@@ -10,7 +10,7 @@ string_t *string_create(size_t init_capacity);
 void string_destroy_inner(string_t *string);
 void string_destroy_out(string_t *string);
 void string_destroy(string_t *string);
-const char *string_get_data(string_t *string);
+char *string_get_data(string_t *string);
 bool string_add_character(string_t *string, char character);
 
 #endif // !STRING_H
