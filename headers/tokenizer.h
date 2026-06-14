@@ -14,10 +14,11 @@ typedef enum {
         MULT
 } TokenType;
 
-token_t *token_create(const char *data, TokenType type);
+token_t *token_create(char *data, TokenType type);
 void token_destroy(token_t *token);
 const char *token_get_data(const token_t *token);
 TokenType token_get_type(const token_t *token);
 token_t **tokenize(const char *text, size_t *n_tokens);
+size_t token_get_type_size();
 
 #endif

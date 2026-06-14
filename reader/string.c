@@ -1,5 +1,6 @@
 #include <stdbool.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct string {
         char *data;
@@ -19,6 +20,14 @@ string_t *string_create(size_t init_capacity) {
         }
         string->capacity = init_capacity;
         string->length = 0;
+
+        return string;
+}
+
+string_t *string_create_init(const char *initial_value, size_t size) {
+        string_t *string = string_create(size + 1);
+        strcpy(string->data, initial_value);
+        string->length = size;
 
         return string;
 }

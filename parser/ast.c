@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <string.h>
 #include "../headers/parser.h"
 
 struct ast_node {
@@ -11,7 +12,10 @@ ast_node_t *ast_node_create(token_t *token, ast_node_t *left, ast_node_t *right)
         ast_node_t *node = malloc(sizeof(ast_node_t));
         if (node == NULL) return NULL;
 
-        node->token = token;
+        node->token = malloc(token_get_type_size());
+        if (!token) { free(node); return NULL; }
+        memcpy(node->token, token, token_get_type_size());
+
         node->left = left;
         node->right = right;
 
@@ -44,7 +48,7 @@ void ast_node_destroy(ast_node_t *head) {
         if (right) {
                 ast_node_destroy(right);
         }
-
+        
         if (head->token) free(head->token);
         free(head);
 }

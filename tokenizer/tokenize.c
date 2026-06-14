@@ -4,11 +4,11 @@
 #include "../headers/mystring.h"
 
 struct token {
-    const char *data;
+    char *data;
     TokenType type;    
 };
 
-token_t *token_create(const char *data, TokenType type) {
+token_t *token_create(char *data, TokenType type) {
     token_t *token = (token_t *)malloc(sizeof(token_t));
     if (!token) return NULL;
     
@@ -20,7 +20,7 @@ token_t *token_create(const char *data, TokenType type) {
 
 void token_destroy(token_t *token) {
     if (!token) return;
-    if (token->data) free((void *)token->data);
+    if (token->data) free(token->data);
     free(token);
 }
 
@@ -42,23 +42,30 @@ token_t *read_next_token(const char *text) {
     }
     while (isspace(input[position])) position++;
     
-    if (input[position] == '(') { position++; return token_create("(", PARENTH_OPEN); }
-    if (input[position] == ')') { position++; return token_create(")", PARENTH_CLOSED); }
-    if (input[position] == '+') { position++; return token_create("+", PLUS); }
-    if (input[position] == '-') { position++; return token_create("-", MINUS); }
-    if (input[position] == '*') { position++; return token_create("*", MULT); }
-    if (input[position] == '/') { position++; return token_create("/", DIVISION); }
-    
     if (isdigit(input[position])) {
         string_t *str = string_create(1);
         while (isdigit(input[position])) {
             string_add_character(str, input[position++]);
         }
-        const char *data = string_get_data(str);
+        char *data = string_get_data(str);
         string_destroy_out(str);
         return token_create(data, NUMBER);
     }
+
+    string_t *string = string_create_init(&input[position], 1);
+    char *data = string_get_data(string);
+    if (input[position] == '(') { position++; return token_create(data, PARENTH_OPEN); }
+    if (input[position] == ')') { position++; return token_create(data, PARENTH_CLOSED); }
+    if (input[position] == '+') { position++; return token_create(data, PLUS); }
+    if (input[position] == '-') { position++; return token_create(data, MINUS); }
+    if (input[position] == '*') { position++; return token_create(data, MULT); }
+    if (input[position] == '/') { position++; return token_create(data, DIVISION); }
+    
     return NULL;
+}
+
+size_t token_get_type_size() {
+    return sizeof(token_t);
 }
 
 token_t **tokenize(const char *text, size_t *n_tokens) {

@@ -24,7 +24,6 @@ ast_node_t *parse_expression(token_t **tokens, size_t n_tokens, bool subexpr) {
                         break;
                 }
                 if (op_type != PLUS && op_type != MINUS) break;
-
                 current_position++; // skip operator
 
                 ast_node_t *right_term = parse_term(tokens, n_tokens);
