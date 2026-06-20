@@ -27,7 +27,6 @@ int main() {
                 }
 
                 if (ast_root != NULL) ast_free(ast_root);
-                
                 vector_free(tokens);
         }
         return 0;
@@ -56,6 +55,9 @@ double evaluate(ast_node_t *node) {
                                         }
                                         return tgamma((int)left + 1);
                                 }
+                case SIN: return sin(left * (M_PI / 180.0));
+                case COS: return cos(left * (M_PI / 180.0));
+                case TAN: return tan(left * (M_PI / 180.0));
                 default: return 0;
         }
 }
