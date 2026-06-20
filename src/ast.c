@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "ast.h"
+#include "../headers/ast.h"
 
 struct _ast_node {
         ASTNodeType node_type;

@@ -1,0 +1,8 @@
+obj/
+
+calculator
+
+src/parser.tab.c
+src/lex.flex_.c
+headers/parser.tab.h
+

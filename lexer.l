@@ -1,9 +1,9 @@
 %{
 
-#include "ast/ast.h"
-#include "token/token.h"
+#include "ast.h"
+#include "token.h"
 #include "parser.tab.h"
-#include "vector/vector.h"
+#include "vector.h"
 
 extern vector_t *tokens;
 %}

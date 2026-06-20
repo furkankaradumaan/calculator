@@ -3,9 +3,9 @@
 // at the top of the C file that will be generated
 #include <stdio.h>
 #include <stdlib.h>
-#include "token/token.h"
-#include "vector/vector.h"
-#include "ast/ast.h"
+#include "token.h"
+#include "vector.h"
+#include "ast.h"
 
 int flex_lex(void);
 int yylex(void); // Bison will call this function to get next token each time.
@@ -35,7 +35,7 @@ extern ast_node_t *ast_root;
 // Define the operator precedence rules
 %left PLUS MINUS
 %left MULT DIV
-%left POWER
+%right POWER
 %right UNARY // create virtual token for unary op
 
 // Return type of rules
@@ -46,7 +46,7 @@ extern ast_node_t *ast_root;
 
 program:
        expression { ast_root = $1; }
-       | EXIT { exit(0); }
+       | EXIT { ast_free(ast_root); vector_free(tokens); exit(0); }
        ;
 
 expression:

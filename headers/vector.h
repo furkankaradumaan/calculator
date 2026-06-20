@@ -2,7 +2,7 @@
 #define VECTOR_H
 
 #include <stdbool.h>
-#include "../token/token.h"
+#include "token.h"
 #include <stddef.h>
 
 typedef struct vector vector_t;

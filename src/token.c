@@ -1,4 +1,4 @@
-#include "token.h"
+#include "../headers/token.h"
 #include <stdlib.h>
 #include <string.h>
 

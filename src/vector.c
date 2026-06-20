@@ -1,5 +1,5 @@
-#include "vector.h"
-#include "../token/token.h"
+#include "../headers/vector.h"
+#include "../headers/token.h"
 #include <stdbool.h>
 #include <stdlib.h>
 
@@ -15,17 +15,20 @@ static bool vector_is_full(vector_t *vector) {
 
 static bool vector_double_cap(vector_t *vector) {
         if (!vector) return false;
-
-        token_t **new_tokens = realloc(vector->tokens, sizeof(token_t *) * vector->capacity * 2);
+        
+        size_t new_capacity = vector->capacity * 2;
+        token_t **new_tokens = realloc(vector->tokens, sizeof(token_t *) * new_capacity);
         if (new_tokens == NULL) return false;
 
         vector->tokens = new_tokens;
-        vector->capacity *= 2;
+        vector->capacity = new_capacity;
 
         return true;
 }
 
 vector_t *vector_create(size_t init_capacity) {
+        if (init_capacity == 0) init_capacity = 1;
+
         vector_t *vector = malloc(sizeof(vector_t));
         if (vector == NULL) return NULL;
 
@@ -70,9 +73,9 @@ size_t vector_capacity(vector_t *vector) {
 void vector_free(vector_t *vector) {
         if (!vector) return;
         
-        for (int i = 0; i < vector->length; i++) {
+        for (size_t i = 0; i < vector->length; i++) {
                 token_free(vector->tokens[i]);
         }
-
+        free(vector->tokens);
         free(vector);
 }
