@@ -63,6 +63,14 @@ extern vector_t *tokens;
                                 token_t *token = token_create(yytext, FACTORIAL);
                                 vector_add(tokens, token);
                         }
+(PI|pi)                 {
+                                token_t *token = token_create("3.14159", NUMBER);
+                                vector_add(tokens, token);
+                        }
+(E|e)                   {
+                                token_t *token = token_create("1.71828", NUMBER);
+                                vector_add(tokens, token);
+                        }
 [ \t\r]                 {
                                 // skip white space and tabs       
                         }
