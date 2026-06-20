@@ -29,14 +29,14 @@ extern ast_node_t *ast_root;
 // Token definitions
 // If the token is a number, its value will be written in 'num' field
 %token <num> NUMBER
-%token PLUS MINUS MULT DIV PARENT_OPEN PARENT_CLOSED POWER
+%token PLUS MINUS MULT DIV PARENT_OPEN PARENT_CLOSED POWER FACTORIAL
 %token EXIT
 
 // Define the operator precedence rules
 %left PLUS MINUS
 %left MULT DIV
 %right POWER
-%right UNARY // create virtual token for unary op
+%right UNARY FACTORIAL // create virtual token for unary op
 
 // Return type of rules
 // Tell that the expression rule will return the 'ast' node
@@ -86,6 +86,9 @@ expression:
 
         | expression POWER expression{
                 $$ = ast_create_op(POWER, $1, $3);
+        }
+        | expression FACTORIAL {
+                $$ = ast_create_op(FACTORIAL, $1, NULL);
         }
         ;
 

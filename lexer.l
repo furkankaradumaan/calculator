@@ -46,6 +46,10 @@ extern vector_t *tokens;
                                 token_t *token = token_create(yytext, POWER);
                                 vector_add(tokens, token);
                         }
+"!"                     {
+                                token_t *token = token_create(yytext, FACTORIAL);
+                                vector_add(tokens, token);
+                        }
 [ \t\r]                 {
                                 // skip white space and tabs       
                         }

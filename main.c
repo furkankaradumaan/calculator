@@ -33,6 +33,10 @@ int main() {
         return 0;
 }
 
+bool is_integer(double val) {
+        return fmod(val, 1.0) == 0.0;
+}
+
 double evaluate(ast_node_t *node) {
         if (!node) return 0.00;
         if (ast_get_type(node) == NODE_NUMBER) return ast_get_number(node);
@@ -45,6 +49,13 @@ double evaluate(ast_node_t *node) {
                 case MULT: return left * right;
                 case DIV: return left / right;
                 case POWER: return pow(left, right);
+                case FACTORIAL: {
+                                        if (left < 0 || !is_integer(left)) {
+                                                fprintf(stderr, "Invalid operand for factorial");
+                                                return 0.0;
+                                        }
+                                        return tgamma((int)left + 1);
+                                }
                 default: return 0;
         }
 }
