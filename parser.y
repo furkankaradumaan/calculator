@@ -60,6 +60,9 @@ assignment:
         IDENTIFIER ASSIGNMENT expression {
                 $$ = ast_create_assignment($1, $3);
         }
+        | IDENTIFIER ASSIGNMENT assignment {
+                $$ = ast_create_assignment($1, $3);
+        }
 
 expression:
         NUMBER {
