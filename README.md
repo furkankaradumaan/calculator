@@ -17,6 +17,7 @@ By leveraging a custom dynamic array and context-free grammar, it dynamically re
   - **Right-Associative** (`%right`) evaluation for exponentiation (`POWER`, e.g., `2^3^2` correctly parsed as `2^(3^2) = 512`).
   - **Unary Correction** (`%prec UNARY`) to transform signs automatically (e.g., `-5` maps to `0 - 5`).
 - **Industrial Code Layout:** Enforces enterprise code cleanliness by dividing the workspace into `headers/`, `src/`, and isolating dynamic build objects within `obj/`.
+- **Custom Hash Table:** Implements a fixed size hash table, `hash_table_t`. This structure stores variables defined by users.
 
 ---
 
@@ -39,11 +40,13 @@ By leveraging a custom dynamic array and context-free grammar, it dynamically re
 │   ├── ast.h
 │   ├── parser.tab.h    # Automatically relocated by Makefile
 │   ├── token.h
-│   └── vector.h
+│   ├── vector.h
+│   └── hash_table.h
 ├── src/                # Encapsulated module logic (.c)
 │   ├── ast.c
 │   ├── token.c
-│   └── vector.c
+│   ├── vector.c
+│   └── hash_table.c
 └── obj/                # Auto-generated artifact folder for object files (.o)
 ```
 
