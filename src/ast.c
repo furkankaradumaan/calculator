@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <string.h>
 
 #include "../headers/ast.h"
 
@@ -7,6 +8,7 @@ struct _ast_node {
         union {
                 double num;
                 int op;
+                char *var;
         } data;
         struct _ast_node *left;
         struct _ast_node *right;
@@ -20,6 +22,32 @@ ast_node_t *ast_create_number(double val) {
         node->data.num = val;
         node->left = node->right = NULL;
 
+        return node;
+}
+
+ast_node_t *ast_create_assignment(const char *var, ast_node_t *expression) {
+        ast_node_t *node = malloc(sizeof(ast_node_t));
+        if (!node) return NULL;
+
+        node->node_type = NODE_ASSIGN;
+        node->data.var = strdup(var);
+        if (node->data.var == NULL) { free(node); return NULL; }
+        node->left = expression;
+        node->right = NULL;
+
+        return node;
+}
+
+ast_node_t *ast_create_variable_read(const char *var) {
+        ast_node_t *node = malloc(sizeof(ast_node_t));
+        if (!node) return NULL;
+
+        node->node_type = NODE_VARIABLE;
+        node->data.var = strdup(var);
+        if (node->data.var == NULL) { free(node); return NULL; }
+        node->left = NULL;
+        node->right = NULL;
+        
         return node;
 }
 
@@ -37,7 +65,10 @@ ast_node_t *ast_create_op(int op, ast_node_t *left, ast_node_t *right) {
 
 void ast_free(ast_node_t *node) {
         if (!node) return;
-
+        
+        if (node->node_type == NODE_VARIABLE || node->node_type == NODE_ASSIGN) {
+                if (node->data.var != NULL) free(node->data.var);
+        }
         if (node->left) ast_free(node->left);
         if (node->right) ast_free(node->right);
         free(node);
@@ -66,4 +97,9 @@ ast_node_t *ast_get_right(ast_node_t *node) {
 int ast_get_op(ast_node_t *node) {
         if (!node) return -1;
         return node->data.op;
+}
+
+char *ast_get_var_name(ast_node_t *node) {
+        if (!node) return NULL;
+        return node->data.var;
 }

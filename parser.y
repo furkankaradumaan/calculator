@@ -24,16 +24,20 @@ extern ast_node_t *ast_root;
 %union {
         double num;
         ast_node_t *ast;
+        char *var;
 }
 
 // Token definitions
 // If the token is a number, its value will be written in 'num' field
 %token <num> NUMBER
+%token <var> IDENTIFIER
 %token PLUS MINUS MULT DIV PARENT_OPEN PARENT_CLOSED POWER 
 %token EXIT FACTORIAL
 %token SIN COS TAN
+%token ASSIGNMENT
 
 // Define the operator precedence rules
+%left ASSIGNMENT
 %left PLUS MINUS
 %left MULT DIV
 %right POWER
@@ -42,18 +46,29 @@ extern ast_node_t *ast_root;
 // Return type of rules
 // Tell that the expression rule will return the 'ast' node
 %type <ast> expression
+%type <ast> assignment // For = symbol
 
 %%
 
 program:
        expression { ast_root = $1; }
+       | assignment { ast_root = $1; }
        | EXIT { ast_free(ast_root); vector_free(tokens); exit(0); }
        ;
+
+assignment:
+        IDENTIFIER ASSIGNMENT expression {
+                $$ = ast_create_assignment($1, $3);
+        }
 
 expression:
         NUMBER {
                 // Expression may consists of just number
                 $$ = ast_create_number($1);
+        }
+        
+        | IDENTIFIER {
+                $$ = ast_create_variable_read($1);
         }
 
         | expression PLUS expression {
@@ -121,7 +136,8 @@ int yylex(void) {
         
         if (token_type(token) == NUMBER) {
                 yylval.num = atof(token_data(token));
-                return NUMBER;
+        } else if (token_type(token) == IDENTIFIER) {
+                yylval.var = token_data(token);
         }
 
         return token_type(token);

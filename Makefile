@@ -9,7 +9,8 @@ SRCS = main.c \
        src/token.c \
        src/ast.c \
        src/parser.tab.c \
-       src/lex.flex_.c # lex.yy.c yerine tam olarak sizin isminiz yazıldı
+       src/lex.flex_.c \
+       src/hash_table.c
 
 # 2. Tüm nesne (.o) dosyalarını obj/ klasörü altında toplayacak şekilde ayarlıyoruz
 OBJS = $(patsubst %.c, obj/%.o, $(notdir $(SRCS)))
