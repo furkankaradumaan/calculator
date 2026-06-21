@@ -6,6 +6,7 @@
 #include "headers/hash_table.h"
 
 #define MAX_VARIABLES 101LLU
+#define LAST_VAL "ans"
 
 // define flex function
 int flex_lex(void);
@@ -29,6 +30,8 @@ int main() {
                         double result = evaluate(ast_root);
                         int type = ast_get_type(ast_root);
                         if (type != NODE_ASSIGN) printf("%.2f\n", result);
+
+                        hash_table_add(variable_table, LAST_VAL, result);
                 }
 
                 if (ast_root != NULL) ast_free(ast_root);
