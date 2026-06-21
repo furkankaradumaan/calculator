@@ -7,11 +7,13 @@ typedef enum {
         NODE_NUMBER,
         NODE_OP,
         NODE_ASSIGN,
-        NODE_VARIABLE
+        NODE_VARIABLE,
+        NODE_ASSIGN_INC,
+        NODE_ASSIGN_DEC
 } ASTNodeType;
 
 ast_node_t *ast_create_number(double val);
-ast_node_t *ast_create_assignment(const char *var, ast_node_t *expression);
+ast_node_t *ast_create_assignment(int assign_type, const char *var, ast_node_t *expression);
 ast_node_t *ast_create_variable_read(const char *var);
 ast_node_t *ast_create_op(int op, ast_node_t *left, ast_node_t *right);
 void ast_free(ast_node_t *node);

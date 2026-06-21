@@ -23,6 +23,16 @@ extern vector_t *tokens;
                                 vector_add(tokens, token);
                         }
 
+"+="                    {
+                                token_t *token = token_create(yytext, INCREMENT);
+                                vector_add(tokens, token);
+                        }
+
+"-="                    {
+                                token_t *token = token_create(yytext, DECREMENT);
+                                vector_add(tokens, token);
+                        }
+
 [ \t\r]                 {
                                 // skip white space and tabs       
                         }

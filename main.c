@@ -48,14 +48,32 @@ double evaluate(ast_node_t *node) {
         if (!node) return 0.00;
         if (ast_get_type(node) == NODE_NUMBER) return ast_get_number(node);
         
-        if (ast_get_type(node) == NODE_ASSIGN) {
-                double rval = evaluate(ast_get_left(node));
-                char *var_name = ast_get_var_name(node);
-                hash_table_add(variable_table, var_name, rval);
-                return rval;
-        } else if (ast_get_type(node) == NODE_VARIABLE) {
-                char *var_name = ast_get_var_name(node);
-                return hash_table_get(variable_table, var_name);
+        switch (ast_get_type(node)) {
+                case NODE_ASSIGN: {
+                                        double rval = evaluate(ast_get_left(node));
+                                        char *var_name = ast_get_var_name(node);
+                                        hash_table_add(variable_table, var_name, rval);
+                                        return rval;
+                                }
+                case NODE_VARIABLE: {
+                                        
+                                        char *var_name = ast_get_var_name(node);
+                                        return hash_table_get(variable_table, var_name);
+                                    }
+                case NODE_ASSIGN_INC: {
+                                        double rval = evaluate(ast_get_left(node));
+                                        char *var_name = ast_get_var_name(node);
+                                        double current_val = hash_table_get(variable_table, var_name);
+                                        hash_table_add(variable_table, var_name, current_val + rval);
+                                        return current_val + rval;
+                                      }
+                case NODE_ASSIGN_DEC: {
+                                        double rval = evaluate(ast_get_left(node));
+                                        char *var_name = ast_get_var_name(node);
+                                        double current_val = hash_table_get(variable_table, var_name);
+                                        hash_table_add(variable_table, var_name, current_val - rval);
+                                        return current_val - rval;
+                                      }
         }
         
         switch (ast_get_op(node)) {

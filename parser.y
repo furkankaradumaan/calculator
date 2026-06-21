@@ -35,6 +35,7 @@ extern ast_node_t *ast_root;
 %token EXIT FACTORIAL
 %token SIN COS TAN
 %token ASSIGNMENT
+%token INCREMENT DECREMENT
 
 // Define the operator precedence rules
 %left ASSIGNMENT
@@ -58,11 +59,21 @@ program:
 
 assignment:
         IDENTIFIER ASSIGNMENT expression {
-                $$ = ast_create_assignment($1, $3);
+                $$ = ast_create_assignment(NODE_ASSIGN, $1, $3);
         }
+        
         | IDENTIFIER ASSIGNMENT assignment {
-                $$ = ast_create_assignment($1, $3);
+                $$ = ast_create_assignment(NODE_ASSIGN, $1, $3);
         }
+        
+        | IDENTIFIER INCREMENT expression {
+                $$ = ast_create_assignment(NODE_ASSIGN_INC, $1, $3);
+        }
+
+        | IDENTIFIER DECREMENT expression {
+                $$ = ast_create_assignment(NODE_ASSIGN_DEC, $1, $3);
+        }
+        ;
 
 expression:
         NUMBER {

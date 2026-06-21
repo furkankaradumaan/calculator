@@ -25,11 +25,11 @@ ast_node_t *ast_create_number(double val) {
         return node;
 }
 
-ast_node_t *ast_create_assignment(const char *var, ast_node_t *expression) {
+ast_node_t *ast_create_assignment(int assign_type, const char *var, ast_node_t *expression) {
         ast_node_t *node = malloc(sizeof(ast_node_t));
         if (!node) return NULL;
 
-        node->node_type = NODE_ASSIGN;
+        node->node_type = assign_type;
         node->data.var = strdup(var);
         if (node->data.var == NULL) { free(node); return NULL; }
         node->left = expression;
